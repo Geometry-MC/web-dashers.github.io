@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>body{background:#222;color:#fff;font:12px monospace;margin:10px}canvas{image-rendering:pixelated;background:#333;margin:4px}figure{display:inline-block;margin:6px}</style></head>
+<body>
+<div id="out"></div>
+<script>
+const names = [
+  'blockOutline_14_001.png',
+  'blockOutline_15_001.png',
+  'blockOutline_14new_001.png',
+  'triangle_a_02_001.png',
+  'triangle_a_04_001.png',
+  'triangle_g_02_001.png',
+  'd_gradient_01_001.png',
+  'd_gradient_c_01_001.png',
+  'd_gradient_c_02_001.png',
+  'square_01_001.png',
+  'blockOutline_14_glow_001.png'
+];
+(async () => {
+  const atlas = new Image();
+  atlas.src = 'assets/ui-graphics/sheets/GJ_GameSheet.png';
+  await atlas.decode();
+  const json = await (await fetch('assets/ui-graphics/sheets/GJ_GameSheet.json')).json();
+  const out = document.getElementById('out');
+  for (const n of names) {
+    const f = json.frames[n];
+    if (!f) { out.insertAdjacentHTML('beforeend', `<div>missing ${n}</div>`); continue; }
+    const fr = f.frame;
+    const scale = Math.max(1, Math.floor(240 / Math.max(fr.w, fr.h)));
+    const c = document.createElement('canvas');
+    c.width = fr.w * scale; c.height = fr.h * scale;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(atlas, fr.x, fr.y, fr.w, fr.h, 0, 0, c.width, c.height);
+    const fig = document.createElement('figure');
+    fig.appendChild(c);
+    fig.insertAdjacentHTML('beforeend', `<figcaption>${n}<br>${fr.w}x${fr.h} scale ${scale}</figcaption>`);
+    out.appendChild(fig);
+  }
+  document.title = 'probe-ready';
+})();
+</script>
+</body>
+</html>
