@@ -34,7 +34,7 @@ jobs:
       - name: Upload Web Dashers
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './web.dashers.github.io-main'
+          path: './web-dashers.github.io-main'
 
       - name: Deploy to GitHub Pages
         id: deployment
